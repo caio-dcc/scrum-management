@@ -1,0 +1,656 @@
+@import '@mantine/core/styles.css';
+@import url('https://fonts.googleapis.com/css2?family=Graduate&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg-main: #12171e;
+  --bg-card: #161d26;
+  --bg-subcard: #12171e;
+  --bg-hover: #1c2531;
+  --text-primary: #E8ECEE;
+  --text-secondary: #9aa8b6;
+  --accent-support: #155D6D;
+  --accent-glow: rgba(21, 93, 109, 0.5);
+  --accent-alpha: rgba(21, 93, 109, 0.2);
+  --border-color: rgba(232, 236, 238, 0.08);
+  --font-college: 'Graduate', 'Octin College', 'College', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+[data-bg-mode="white"] {
+  --bg-main: #E8ECEE;
+  --bg-card: #ffffff;
+  --bg-subcard: #f0f4f8;
+  --bg-hover: #e0e7ec;
+  --text-primary: #12171e;
+  --text-secondary: #4b5768;
+  --border-color: rgba(18, 23, 30, 0.12);
+}
+
+[data-bg-mode="black"] {
+  --bg-main: #000000;
+  --bg-card: #080a0d;
+  --bg-subcard: #10141a;
+  --bg-hover: #141a22;
+  --text-primary: #E8ECEE;
+  --text-secondary: #9aa8b6;
+  --border-color: rgba(232, 236, 238, 0.1);
+}
+
+/* Automatic component overrides for White Background Mode */
+[data-bg-mode="white"] .mantine-Tabs-tab {
+  color: #12171e !important;
+}
+
+[data-bg-mode="white"] .mantine-Tabs-tab[data-active="true"] {
+  color: var(--accent-support, #155D6D) !important;
+  border-color: var(--accent-support, #155D6D) !important;
+}
+
+/* Global High-Contrast Overrides for White Mode */
+[data-bg-mode="white"] {
+  --bg-main: #E8ECEE;
+  --bg-card: #ffffff;
+  --bg-subcard: #f0f4f8;
+  --text-main: #12171e;
+  --text-sub: #4b5768;
+  --border-card: rgba(18, 23, 30, 0.15);
+}
+
+[data-bg-mode="white"] body,
+[data-bg-mode="white"] main,
+[data-bg-mode="white"] p,
+[data-bg-mode="white"] label,
+[data-bg-mode="white"] h1,
+[data-bg-mode="white"] h2,
+[data-bg-mode="white"] h3,
+[data-bg-mode="white"] h4,
+[data-bg-mode="white"] h5,
+[data-bg-mode="white"] h6,
+[data-bg-mode="white"] .mantine-Text-root:not(.mantine-Badge-label) {
+  color: #12171e;
+}
+
+/* Fix Inputs, Selects, Checkboxes in White Mode */
+[data-bg-mode="white"] .mantine-TextInput-input,
+[data-bg-mode="white"] .mantine-Select-input,
+[data-bg-mode="white"] .mantine-Textarea-input,
+[data-bg-mode="white"] .mantine-ColorInput-input {
+  background-color: #ffffff !important;
+  color: #12171e !important;
+  border-color: rgba(18, 23, 30, 0.25) !important;
+}
+
+[data-bg-mode="white"] .mantine-Select-dropdown,
+[data-bg-mode="white"] .mantine-ColorInput-dropdown {
+  background-color: #ffffff !important;
+  color: #12171e !important;
+  border-color: rgba(18, 23, 30, 0.2) !important;
+}
+
+[data-bg-mode="white"] .mantine-TextInput-label,
+[data-bg-mode="white"] .mantine-Select-label,
+[data-bg-mode="white"] .mantine-Textarea-label,
+[data-bg-mode="white"] .mantine-ColorInput-label {
+  color: #12171e !important;
+}
+
+[data-bg-mode="white"] .mantine-Input-description,
+[data-bg-mode="white"] .mantine-ColorInput-description {
+  color: #4b5768 !important;
+}
+
+/* Fix Checkboxes in White Mode */
+[data-bg-mode="white"] .mantine-Checkbox-input {
+  background-color: #ffffff !important;
+  border-color: var(--accent-support, #155D6D) !important;
+  color: #12171e !important;
+}
+
+[data-bg-mode="white"] .mantine-Checkbox-input:checked {
+  background-color: var(--accent-support, #155D6D) !important;
+}
+
+/* Fix All Badges in White Mode (Labels & Icons) */
+[data-bg-mode="white"] .mantine-Badge-root:not(.mantine-Badge-filled),
+[data-bg-mode="white"] .mantine-Badge-outline,
+[data-bg-mode="white"] .mantine-Badge-light {
+  background-color: #f0f4f8 !important;
+  border: 1px solid rgba(18, 23, 30, 0.25) !important;
+}
+
+[data-bg-mode="white"] .mantine-Badge-root:not(.mantine-Badge-filled) .mantine-Badge-label,
+[data-bg-mode="white"] .mantine-Badge-root:not(.mantine-Badge-filled) .mantine-Badge-section,
+[data-bg-mode="white"] .mantine-Badge-root:not(.mantine-Badge-filled) svg,
+[data-bg-mode="white"] .mantine-Badge-root:not(.mantine-Badge-filled) *,
+[data-bg-mode="white"] .mantine-Badge-outline .mantine-Badge-label,
+[data-bg-mode="white"] .mantine-Badge-light .mantine-Badge-label {
+  color: #12171e !important;
+  stroke: #12171e !important;
+}
+
+[data-bg-mode="white"] .mantine-Badge-filled,
+[data-bg-mode="white"] .mantine-Badge-filled .mantine-Badge-label,
+[data-bg-mode="white"] .mantine-Badge-filled .mantine-Badge-section,
+[data-bg-mode="white"] .mantine-Badge-filled * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Explicit Keep-White and Keep-Dark Preview Card Enforcements */
+.mantine-Paper-root.keep-white,
+.mantine-Card-root.keep-white,
+.keep-white {
+  background-color: #ffffff !important;
+  color: #12171e !important;
+}
+
+.mantine-Paper-root.keep-white *,
+.mantine-Card-root.keep-white *,
+.keep-white * {
+  color: #12171e !important;
+}
+
+.mantine-Paper-root.keep-dark,
+.mantine-Card-root.keep-dark,
+.keep-dark {
+  background-color: #12171e !important;
+  color: #E8ECEE !important;
+}
+
+.mantine-Paper-root.keep-dark *,
+.mantine-Card-root.keep-dark *,
+.keep-dark * {
+  color: #E8ECEE !important;
+}
+
+/* Dynamic Card & Paper styling based on Theme CSS variables for all routes */
+.mantine-Paper-root:not(.keep-dark):not(.keep-white):not(.mantine-Modal-content),
+.mantine-Card-root:not(.keep-dark):not(.keep-white) {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+  transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out, border-color 0.4s ease-in-out !important;
+}
+
+[data-bg-mode="white"] .mantine-Paper-root:not(.keep-dark):not(.keep-white):not(.mantine-Modal-content),
+[data-bg-mode="white"] .mantine-Card-root:not(.keep-dark):not(.keep-white) {
+  background-color: #ffffff !important;
+  color: #12171e !important;
+  border-color: rgba(18, 23, 30, 0.15) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Fix Task Cards & Items in White Mode */
+[data-bg-mode="white"] .task-item-neon.is-not-done {
+  background-color: #f0f4f8 !important;
+  border-color: rgba(18, 23, 30, 0.15) !important;
+}
+
+[data-bg-mode="white"] .task-item-neon.is-not-done .mantine-Text-root {
+  color: #12171e !important;
+}
+
+[data-bg-mode="white"] .task-item-neon.is-done {
+  background-color: rgba(21, 93, 109, 0.12) !important;
+  border-color: var(--accent-support, #155D6D) !important;
+}
+
+[data-bg-mode="white"] .task-item-neon.is-done .mantine-Text-root {
+  color: #4b5768 !important;
+}
+
+/* Fix Action Icon Buttons in White Mode */
+[data-bg-mode="white"] .btn-layout-action {
+  background-color: #f0f4f8 !important;
+  border: 1px solid rgba(18, 23, 30, 0.2) !important;
+  color: #12171e !important;
+}
+
+[data-bg-mode="white"] .btn-layout-action svg {
+  color: #12171e !important;
+  stroke: #12171e !important;
+}
+
+[data-bg-mode="white"] h1,
+[data-bg-mode="white"] h2,
+[data-bg-mode="white"] h3,
+[data-bg-mode="white"] h4,
+[data-bg-mode="white"] h5,
+[data-bg-mode="white"] h6 {
+  color: #12171e !important;
+}
+
+[data-bg-mode="white"] .mantine-Text-root:not(.mantine-Badge-label):not(.btn-text) {
+  color: #12171e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Universal Ultra-Smooth 0.55s Background & Color Transitions */
+button,
+a,
+input,
+select,
+textarea,
+.mantine-Button-root,
+.mantine-ActionIcon-root,
+.mantine-Paper-root,
+.mantine-Card-root,
+.mantine-Badge-root,
+.mantine-Tabs-tab,
+.mantine-NavLink-root,
+.mantine-Menu-item,
+.mantine-Select-option,
+.mantine-Select-input,
+.mantine-TextInput-input,
+.mantine-Textarea-input,
+.mantine-Table-tr,
+.hover-item,
+.task-item-neon,
+.sidebar-nav-btn,
+.btn-accent,
+.btn-layout-action {
+  transition: background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1), color 0.55s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* College font headers */
+.font-college {
+  font-family: var(--font-college) !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12171e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e2836;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-support);
+}
+
+/* Smooth Fade-Out & Fade-In Transition when switching Mantine Tabs */
+.mantine-Tabs-panel {
+  animation: tabPanelFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes tabPanelFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(6px);
+  }
+  50% {
+    opacity: 0.7;
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Smooth Fade-Out & Fade-In Transition when switching projects */
+.project-switch-container {
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.35s ease-in-out !important;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0px);
+}
+
+.project-switch-container.is-switching {
+  opacity: 0;
+  transform: translateY(12px) scale(0.985);
+  filter: blur(5px);
+}
+
+/* Smooth fade-in hover utility (0.55s transition) */
+.hover-item {
+  transition: background-color 0.55s ease-in-out,
+              border-color 0.55s ease-in-out,
+              box-shadow 0.55s ease-in-out,
+              transform 0.45s ease-in-out !important;
+  background-color: rgba(232, 236, 238, 0);
+  border-color: rgba(232, 236, 238, 0);
+}
+
+.hover-item:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Sidebar Nav Buttons & Ultra-Smooth 0.55s Fade-In Hover Effects */
+.sidebar-nav-btn,
+.sidebar-nav-btn[data-active="false"],
+.sidebar-nav-btn[data-active="true"] {
+  position: relative;
+  transition: background-color 0.55s ease-in-out,
+              border-color 0.55s ease-in-out,
+              box-shadow 0.55s ease-in-out,
+              transform 0.45s ease-in-out,
+              color 0.5s ease-in-out,
+              filter 0.5s ease-in-out !important;
+  will-change: background-color, border-color, box-shadow, transform;
+}
+
+.sidebar-nav-btn *,
+.sidebar-nav-btn svg,
+.sidebar-nav-btn p,
+.sidebar-nav-btn div {
+  transition: color 0.5s ease-in-out, fill 0.5s ease-in-out, stroke 0.5s ease-in-out, opacity 0.5s ease-in-out !important;
+}
+
+.sidebar-nav-btn[data-active="true"]:hover {
+  filter: brightness(1.22) !important;
+  box-shadow: 0 0 24px var(--accent-glow, rgba(255, 82, 82, 0.9)) !important;
+  transform: translateY(-1px);
+}
+
+.sidebar-nav-btn[data-active="false"]:hover {
+  background-color: var(--accent-alpha, rgba(255, 82, 82, 0.22)) !important;
+  border-color: var(--accent-support, #ff5252) !important;
+  box-shadow: 0 0 16px var(--accent-alpha, rgba(255, 82, 82, 0.35)) !important;
+  transform: translateX(4px);
+}
+
+.sidebar-nav-btn[data-active="false"]:hover * {
+  color: #ffffff !important;
+}
+
+[data-bg-mode="white"] .sidebar-nav-btn[data-active="false"]:hover * {
+  color: #12171e !important;
+}
+
+/* Mantine Progress Container Track: Cyberpunk Dark Neon Frame */
+.mantine-Progress-root {
+  overflow: hidden !important;
+  background-color: #0d1117 !important;
+  border: 1px solid var(--accent-alpha, rgba(21, 93, 109, 0.4)) !important;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.9), 0 0 12px var(--accent-alpha, rgba(21, 93, 109, 0.2)) !important;
+  border-radius: 9999px !important;
+}
+
+/* Mantine Progress Section Bar: Dynamically follows chosen system accent color (var(--accent-support)) */
+.mantine-Progress-section {
+  background: linear-gradient(90deg, var(--accent-support, #155D6D) 0%, var(--accent-glow, #197a8e) 60%, #E8ECEE 100%) !important;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease-in-out !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 14px var(--accent-support, #155D6D), inset 0 0 8px rgba(255, 255, 255, 0.4) !important;
+  animation: neonProgressPulse 2.8s infinite ease-in-out !important;
+  border-radius: 9999px !important;
+  border-right: 3px solid #ffffff !important;
+}
+
+/* Sweeping Laser Beam Effect (Strictly clipped inside filled bar) */
+.mantine-Progress-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    var(--accent-glow, rgba(21, 93, 109, 0.85)) 75%,
+    transparent 100%
+  );
+  animation: progressGlowShimmer 2.2s infinite linear;
+  z-index: 1;
+}
+
+@keyframes neonProgressPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px var(--accent-support, #155D6D), 0 0 24px var(--accent-glow, rgba(21, 93, 109, 0.4)), inset 0 0 8px rgba(255, 255, 255, 0.3) !important;
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 22px var(--accent-support, #155D6D), 0 0 40px var(--accent-glow, rgba(21, 93, 109, 0.8)), inset 0 0 14px rgba(255, 255, 255, 0.6) !important;
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes progressGlowShimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* System Separators & Dividers: Dynamically follow chosen system accent color */
+.mantine-Divider-root,
+hr {
+  border-color: var(--accent-support, #155D6D) !important;
+  opacity: 0.4;
+}
+
+/* Mantine Select & Input Label Padded Utility */
+.mantine-Select-label,
+.mantine-InputWrapper-label,
+.mantine-TextInput-label,
+.mantine-MultiSelect-label,
+.select-label-padded {
+  padding: 5px 0 !important;
+  margin-bottom: 4px !important;
+}
+
+/* Task item neon styling & color retention after mark/unmark with ultra-smooth 0.55s transition */
+.task-item-neon {
+  transition: background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative;
+  will-change: background-color, border-color, box-shadow, transform;
+}
+
+.task-item-neon.is-done {
+  border: 1.5px solid var(--accent-support, #155D6D) !important;
+  background-color: var(--accent-alpha, rgba(21, 93, 109, 0.18)) !important;
+  box-shadow: 0 0 16px var(--accent-alpha, rgba(21, 93, 109, 0.45)), inset 0 0 8px var(--accent-alpha, rgba(21, 93, 109, 0.25)) !important;
+}
+
+.task-item-neon.is-not-done {
+  border: 1px solid var(--border-card, rgba(232, 236, 238, 0.08)) !important;
+  background-color: var(--bg-subcard, #12171e) !important;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0) !important;
+}
+
+.task-item-neon:hover {
+  border-color: var(--accent-support, #155D6D) !important;
+  transition: background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.task-item-neon.is-not-done:hover {
+  background-color: var(--accent-alpha, rgba(21, 93, 109, 0.15)) !important;
+  box-shadow: 0 0 16px var(--accent-alpha, rgba(21, 93, 109, 0.4)) !important;
+}
+
+.task-item-neon.is-done:hover {
+  box-shadow: 0 0 26px var(--accent-support, #155D6D), inset 0 0 12px var(--accent-alpha, rgba(21, 93, 109, 0.4)) !important;
+  filter: brightness(1.08);
+}
+
+[data-bg-mode="white"] .task-item-neon.is-not-done {
+  background-color: #f0f4f8 !important;
+  border: 1px solid rgba(18, 23, 30, 0.15) !important;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0) !important;
+}
+
+[data-bg-mode="white"] .task-item-neon.is-not-done:hover {
+  background-color: rgba(21, 93, 109, 0.12) !important;
+  border-color: var(--accent-support, #155D6D) !important;
+  box-shadow: 0 0 14px var(--accent-alpha, rgba(21, 93, 109, 0.35)) !important;
+}
+
+[data-bg-mode="white"] .task-item-neon.is-not-done .mantine-Text-root {
+  color: #12171e !important;
+}
+
+[data-bg-mode="white"] .task-item-neon.is-done {
+  background-color: rgba(21, 93, 109, 0.14) !important;
+  border: 1.5px solid var(--accent-support, #155D6D) !important;
+  box-shadow: 0 0 16px var(--accent-alpha, rgba(21, 93, 109, 0.4)), inset 0 0 8px var(--accent-alpha, rgba(21, 93, 109, 0.2)) !important;
+}
+
+[data-bg-mode="white"] .task-item-neon.is-done .mantine-Text-root {
+  color: #4b5768 !important;
+}
+
+.task-item-neon.just-toggled {
+  animation: neonPulseToggle 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes neonPulseToggle {
+  0% {
+    transform: scale(0.995);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--accent-support, #155D6D), inset 0 0 16px var(--accent-support, #155D6D) !important;
+    border-color: #ffffff !important;
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Smooth scale pop animation for progress percentage counter */
+.progress-counter-pop {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+}
+
+.progress-counter-pop.is-updating {
+  animation: counterPopGlow 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes counterPopGlow {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 0px transparent;
+  }
+  50% {
+    transform: scale(1.15);
+    text-shadow: 0 0 15px var(--accent-support, #155D6D);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0px transparent;
+  }
+}
+
+/* Mantine MultiSelect Pills Styling */
+.mantine-MultiSelect-pill {
+  background-color: var(--accent-support, #155D6D) !important;
+  color: #E8ECEE !important;
+  border: 1px solid var(--accent-support, #155D6D) !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+}
+
+.mantine-MultiSelect-pill [data-remove],
+.mantine-MultiSelect-pill button {
+  color: #E8ECEE !important;
+  opacity: 0.9;
+}
+
+.mantine-MultiSelect-pill [data-remove]:hover,
+.mantine-MultiSelect-pill button:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  opacity: 1;
+}
+
+/* Sidebar Nav Buttons: 100% full width, aligned icons, standardized 14px icon-to-text gap */
+.sidebar-nav-btn {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  padding: 12px 18px !important;
+  border-radius: 8px !important;
+  gap: 14px !important;
+  outline: none !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Layout Action Buttons: White text/icon on dark base, layout accent color on hover */
+.btn-layout-action {
+  background-color: rgba(232, 236, 238, 0.08) !important;
+  color: #E8ECEE !important;
+  border: 1px solid rgba(232, 236, 238, 0.15) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.btn-layout-action:hover {
+  background-color: var(--accent-support) !important;
+  color: #E8ECEE !important;
+  border-color: var(--accent-support) !important;
+  box-shadow: 0 0 14px var(--accent-glow) !important;
+}
+
+/* Dynamic Accent Button Utility */
+.btn-accent {
+  background-color: var(--accent-support) !important;
+  color: #E8ECEE !important;
+  border: 1px solid var(--accent-support) !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-accent:hover {
+  box-shadow: 0 0 16px var(--accent-glow) !important;
+  filter: brightness(1.1);
+}
+
+/* Dynamic Accent Badge Utility */
+.badge-accent {
+  background-color: var(--accent-support) !important;
+  color: #E8ECEE !important;
+}
+
+/* Dynamic Accent Text Utility */
+.text-accent {
+  color: var(--accent-support) !important;
+}
